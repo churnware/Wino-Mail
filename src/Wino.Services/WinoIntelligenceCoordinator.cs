@@ -116,7 +116,7 @@ public sealed partial class WinoIntelligenceCoordinator : IWinoIntelligenceCoord
                 return WinoIntelligenceSnapshot.Hidden;
             }
 
-            var isSupportedProvider = context.ProviderType is MailProviderType.Outlook or MailProviderType.Gmail or MailProviderType.IMAP4 or MailProviderType.POP3;
+            var isSupportedProvider = context.ProviderType is MailProviderType.Outlook or MailProviderType.OutlookWebAccess or MailProviderType.Gmail or MailProviderType.IMAP4 or MailProviderType.POP3;
             var candidate = access.HasIntelligenceConsent && isSupportedProvider
                 ? await _messageResolver.FindCandidateAsync(context.LocalAccountId, context.MessageId, cancellationToken).ConfigureAwait(false)
                 : null;

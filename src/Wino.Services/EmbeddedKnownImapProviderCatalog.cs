@@ -129,6 +129,7 @@ public class KnownImapProviderCatalog : IKnownImapProviderCatalog
     {
         var providerList = new List<IProviderDetail>
         {
+            new ProviderDetail(MailProviderType.OutlookWebAccess, SpecialImapProvider.None),
             new ProviderDetail(MailProviderType.Outlook, SpecialImapProvider.None),
             new ProviderDetail(MailProviderType.Gmail, SpecialImapProvider.None)
         };

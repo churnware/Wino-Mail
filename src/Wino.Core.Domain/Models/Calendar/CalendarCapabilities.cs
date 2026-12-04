@@ -147,7 +147,7 @@ public sealed record CalendarCapabilities
         return account.GetEffectiveCalendarIntegrationSource() switch
         {
             AccountIntegrationSource.Local => CalendarCapabilitySource.Local,
-            AccountIntegrationSource.Provider when account.ProviderType == MailProviderType.Outlook => CalendarCapabilitySource.Outlook,
+            AccountIntegrationSource.Provider when account.ProviderType is MailProviderType.Outlook or MailProviderType.OutlookWebAccess => CalendarCapabilitySource.Outlook,
             AccountIntegrationSource.Provider when account.ProviderType == MailProviderType.Gmail => CalendarCapabilitySource.Gmail,
             AccountIntegrationSource.Provider when account.ProviderType == MailProviderType.Exchange => CalendarCapabilitySource.Exchange,
             AccountIntegrationSource.Dav when account.ProviderType == MailProviderType.IMAP4 &&

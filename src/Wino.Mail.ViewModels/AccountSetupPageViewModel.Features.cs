@@ -176,7 +176,7 @@ public partial class AccountSetupPageViewModel
     private void ConfigureFeatures(AccountRouteResolution resolution)
     {
         var support = resolution.Support;
-        var isNative = resolution.Route is AccountRoute.Gmail or AccountRoute.Outlook or AccountRoute.Exchange;
+        var isNative = resolution.Route is AccountRoute.Gmail or AccountRoute.Outlook or AccountRoute.OutlookWebAccess or AccountRoute.Exchange;
         var providerName = resolution.Route == AccountRoute.Exchange
             ? ExchangeProviderName
             : isNative ? NativeProviderName : string.Empty;

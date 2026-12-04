@@ -63,6 +63,7 @@ using Wino.Providers.Exchange.Providers;
 using Wino.Providers.Gmail.Providers;
 using Wino.Providers.Imap.Providers;
 using Wino.Providers.Outlook.Providers;
+using Wino.Providers.Owa.Providers;
 using Wino.Services.Interfaces;
 using WinUIEx;
 using PendingBootstrapActivation = Wino.Core.Activation.PendingBootstrapActivation;
@@ -774,7 +775,7 @@ public partial class App : WinoApplication,
         });
 
         services.RegisterCoreServices();
-        services.AddGmailProvider().AddOutlookProvider().AddImapProvider().AddExchangeProvider().AddDavProvider();
+        services.AddGmailProvider().AddOutlookProvider().AddOwaProvider().AddImapProvider().AddExchangeProvider().AddDavProvider();
         services.RegisterSharedServices();
         services.RegisterCoreUWPServices();
 

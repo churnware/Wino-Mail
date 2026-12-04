@@ -24,9 +24,12 @@ public class ProviderDetail : IProviderDetail
         {
             if (SpecialImapProvider == SpecialImapProvider.None)
             {
-                return Type == MailProviderType.POP3
-                    ? "/Assets/Providers/IMAP4.png"
-                    : $"/Assets/Providers/{Type}.png";
+                return Type switch
+                {
+                    MailProviderType.POP3 => "/Assets/Providers/IMAP4.png",
+                    MailProviderType.OutlookWebAccess => "/Assets/Providers/Outlook.png",
+                    _ => $"/Assets/Providers/{Type}.png"
+                };
             }
             else
             {
@@ -35,7 +38,7 @@ public class ProviderDetail : IProviderDetail
         }
     }
 
-    public bool IsSupported => Type is MailProviderType.Outlook or MailProviderType.Gmail or MailProviderType.IMAP4 or MailProviderType.POP3;
+    public bool IsSupported => Type is MailProviderType.Outlook or MailProviderType.OutlookWebAccess or MailProviderType.Gmail or MailProviderType.IMAP4 or MailProviderType.POP3;
 
     /// <summary>
     /// A catalog provider. Its name and domains come from the catalog entry.
@@ -109,6 +112,11 @@ public class ProviderDetail : IProviderDetail
             case MailProviderType.Exchange:
                 Name = Translator.ProviderDetail_Exchange_Title;
                 Description = Translator.ProviderDetail_Exchange_Description;
+                break;
+            case MailProviderType.OutlookWebAccess:
+                Name = Translator.ProviderDetail_OutlookWebAccess_Title;
+                Description = Translator.ProviderDetail_OutlookWebAccess_Description;
+                IsFeatured = true;
                 break;
         }
     }

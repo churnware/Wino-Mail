@@ -210,7 +210,7 @@ public static class MailProviderGlyphs
         {
             return providerType switch
             {
-                MailProviderType.Outlook => WinoIconGlyph.Microsoft,
+                MailProviderType.Outlook or MailProviderType.OutlookWebAccess => WinoIconGlyph.Microsoft,
                 MailProviderType.Exchange => WinoIconGlyph.Exchange,
                 MailProviderType.Gmail => WinoIconGlyph.Google,
                 MailProviderType.IMAP4 => WinoIconGlyph.IMAP,

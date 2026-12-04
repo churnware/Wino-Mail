@@ -230,7 +230,7 @@ public partial class AccountSetupPageViewModel
     private string SignInPartyName => Route switch
     {
         AccountRoute.Gmail => "Google",
-        AccountRoute.Outlook => "Microsoft",
+        AccountRoute.Outlook or AccountRoute.OutlookWebAccess => "Microsoft",
         AccountRoute.Exchange => ExchangeAuthorityHost,
         _ => SelectedOAuthDiscovery?.Profile?.TrustSource == OAuthTrustSource.BuiltIn && !string.IsNullOrWhiteSpace(ProviderLabel)
             ? ProviderLabel

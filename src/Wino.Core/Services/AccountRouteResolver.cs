@@ -118,6 +118,8 @@ public sealed class AccountRouteResolver : IAccountRouteResolver
                 return Native(address, domain, MailProviderType.Gmail, AccountRouteEvidence.None, stopwatch, isManual: true);
             case AccountRoute.Outlook:
                 return Native(address, domain, MailProviderType.Outlook, AccountRouteEvidence.None, stopwatch, isManual: true);
+            case AccountRoute.OutlookWebAccess:
+                return Native(address, domain, MailProviderType.OutlookWebAccess, AccountRouteEvidence.None, stopwatch, isManual: true);
             case AccountRoute.Imap when request.ForcedImapProvider != SpecialImapProvider.None:
                 var catalogResolution = await _imapSetupResolver.ResolveAsync(
                     imapRequest with { PreferredProvider = request.ForcedImapProvider },
@@ -183,7 +185,12 @@ public sealed class AccountRouteResolver : IAccountRouteResolver
         foreach (var mxRecord in mxRecords)
         {
             if (KnownMailHosts.GetHostedMailProviderByMx(mxRecord.Host) is { } hostedProvider)
-                return Native(address, domain, hostedProvider, AccountRouteEvidence.Mx, stopwatch, mxHost: mxRecord.Host);
+            {
+                var resolvedProvider = hostedProvider == MailProviderType.Outlook
+                    ? MailProviderType.OutlookWebAccess
+                    : hostedProvider;
+                return Native(address, domain, resolvedProvider, AccountRouteEvidence.Mx, stopwatch, mxHost: mxRecord.Host);
+            }
         }
 
         var filterHost = mxRecords.FirstOrDefault(record => KnownMailHosts.IsMailFilterHost(record.Host))?.Host;
@@ -194,7 +201,7 @@ public sealed class AccountRouteResolver : IAccountRouteResolver
 
             if (realm.IsMicrosoft365)
             {
-                return Native(address, domain, MailProviderType.Outlook, AccountRouteEvidence.UserRealm, stopwatch,
+                return Native(address, domain, MailProviderType.OutlookWebAccess, AccountRouteEvidence.UserRealm, stopwatch,
                     mxHost: filterHost, organizationName: realm.FederationBrandName, wasMicrosoftAsked: true);
             }
         }
@@ -303,7 +310,7 @@ public sealed class AccountRouteResolver : IAccountRouteResolver
     {
         if (discovery.IsMicrosoft365)
         {
-            return Native(address, domain, MailProviderType.Outlook, AccountRouteEvidence.ExchangeAutodiscover, stopwatch,
+            return Native(address, domain, MailProviderType.OutlookWebAccess, AccountRouteEvidence.ExchangeAutodiscover, stopwatch,
                 mxHost: mxHost, wasMicrosoftAsked: wasMicrosoftAsked);
         }
 
@@ -338,7 +345,12 @@ public sealed class AccountRouteResolver : IAccountRouteResolver
         {
             Address = address,
             Domain = domain,
-            Route = provider == MailProviderType.Gmail ? AccountRoute.Gmail : AccountRoute.Outlook,
+            Route = provider switch
+            {
+                MailProviderType.Gmail => AccountRoute.Gmail,
+                MailProviderType.OutlookWebAccess => AccountRoute.OutlookWebAccess,
+                _ => AccountRoute.Outlook
+            },
             Evidence = evidence,
             MxHost = mxHost,
             ImapHost = imapHost,

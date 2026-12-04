@@ -18,7 +18,10 @@ public enum AccountRoute
     Imap,
 
     /// <summary>On-premises Exchange Server, found by Exchange Autodiscover (<see cref="AccountRouteResolution.Exchange"/>).</summary>
-    Exchange
+    Exchange,
+
+    /// <summary>Organisational Microsoft 365 mailbox over Outlook Web Access (OWA).</summary>
+    OutlookWebAccess
 }
 
 /// <summary>Which step of the resolution decided the route.</summary>

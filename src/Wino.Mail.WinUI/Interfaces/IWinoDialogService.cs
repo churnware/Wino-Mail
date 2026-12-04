@@ -52,6 +52,12 @@ public interface IWinoDialogService
     /// </summary>
     Task<EmbeddedBrowserAuthResult> ShowEmbeddedBrowserSignInDialogAsync(Uri startUri, Uri redirectUri, CancellationToken cancellationToken);
 
+    /// <summary>
+    /// Shows Microsoft-hosted Outlook Web Access sign-in in an isolated WebView2 dialog and returns the captured session.
+    /// Call on the UI thread.
+    /// </summary>
+    Task<OwaSessionCaptureResult> ShowOwaSignInDialogAsync(string? loginHint, Uri? initialEndpoint, CancellationToken cancellationToken);
+
     /// <summary>Asks for the app lock PIN, or Windows Hello when it is turned on, before a sensitive step. Call on the UI thread.</summary>
     /// <returns>True only when the PIN or Windows Hello was verified.</returns>
     Task<bool> ShowAppLockVerificationDialogAsync();

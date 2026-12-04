@@ -764,6 +764,27 @@ public class DialogService : DialogServiceBase, IMailDialogService, IWinoDialogS
         return dialog.Result;
     }
 
+    public async Task<OwaSessionCaptureResult> ShowOwaSignInDialogAsync(string? loginHint, Uri? initialEndpoint, CancellationToken cancellationToken)
+    {
+        var dialog = new OwaSignInDialog(loginHint, initialEndpoint)
+        {
+            RequestedTheme = ThemeService.RootTheme.ToWindowsElementTheme()
+        };
+
+        var dispatcherQueue = dialog.DispatcherQueue;
+        using var cancellation = cancellationToken.Register(() =>
+        {
+            if (dispatcherQueue.HasThreadAccess)
+                dialog.Cancel();
+            else
+                dispatcherQueue.TryEnqueue(dialog.Cancel);
+        });
+
+        await HandleDialogPresentationAsync(dialog);
+
+        return dialog.Result;
+    }
+
     public async Task<bool> ShowAppLockVerificationDialogAsync()
     {
         var dialog = new AppLockVerificationDialog(_appLockService)

@@ -10,5 +10,10 @@ public enum MailProviderType
     /// <summary>
     /// On-premises Exchange Server over MAPI over HTTP, with Exchange Web Services as the fallback transport.
     /// </summary>
-    Exchange = 6
+    Exchange = 6,
+
+    /// <summary>
+    /// Organisational Microsoft 365 mailbox over Outlook Web Access (OWA) with Microsoft-hosted authentication.
+    /// </summary>
+    OutlookWebAccess = 7
 }

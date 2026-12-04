@@ -6706,5 +6706,14 @@
   "Mobile_ReaderActions_DiscardTitle": "Discard changes?",
   "Mobile_ReaderActions_DiscardMessage": "Your unsaved changes will be lost.",
   "Mobile_ThemeEditor_Footer": "A theme has a light and a dark palette.",
-  "Mobile_ThemeEditor_DeleteTheme": "Delete theme"
+  "Mobile_ThemeEditor_DeleteTheme": "Delete theme",
+  "ProviderDetail_OutlookWebAccess_Title": "Microsoft 365 (Work or School)",
+  "ProviderDetail_OutlookWebAccess_Description": "Organisational Microsoft 365 via Outlook Web Access (MFA & Conditional Access)",
+  "AccountSetup_ProviderChoice_Owa": "Microsoft 365 (Work or School)",
+  "AccountSetup_ProviderChoice_OwaDescription": "Organisational accounts via Outlook Web Access (supports MFA and Conditional Access)",
+  "OwaSignInDialog_Title": "Sign in to Microsoft 365",
+  "OwaSignInDialog_Subtitle": "Sign in with your organisational account. Wino closes the browser as soon as your session is ready.",
+  "OwaSignInDialog_Loading": "Loading Microsoft sign-in...",
+  "OwaSignInDialog_CapturingSession": "Completing sign-in...",
+  "OwaSignInDialog_Cancel": "Cancel"
 }

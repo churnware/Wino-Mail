@@ -25,6 +25,7 @@ Before you edit under one of these folders, read its `AGENTS.md`. It is binding 
 | `src/Wino.Services` (database, schema, MIME store, logging, preferences) | [src/Wino.Services/AGENTS.md](src/Wino.Services/AGENTS.md) |
 | `src/Wino.Core` (request pipeline, provider registry, sync schedule, account setup) | [src/Wino.Core/AGENTS.md](src/Wino.Core/AGENTS.md) |
 | `src/Wino.Providers.Outlook` (Graph synchronizer, MSAL sign-in) | [src/Wino.Providers.Outlook/AGENTS.md](src/Wino.Providers.Outlook/AGENTS.md) |
+| `src/Wino.Providers.Owa` (Organisational Microsoft 365 over OWA) | [src/Wino.Providers.Owa/AGENTS.md](src/Wino.Providers.Owa/AGENTS.md) |
 | `src/Wino.Providers.Gmail` (Gmail synchronizer, Google REST clients) | [src/Wino.Providers.Gmail/AGENTS.md](src/Wino.Providers.Gmail/AGENTS.md) |
 | `src/Wino.Providers.Imap` (IMAP and POP3) | [src/Wino.Providers.Imap/AGENTS.md](src/Wino.Providers.Imap/AGENTS.md) |
 | `src/Wino.Providers.Exchange` (EWS, MAPI and ActiveSync) | [src/Wino.Providers.Exchange/AGENTS.md](src/Wino.Providers.Exchange/AGENTS.md) |

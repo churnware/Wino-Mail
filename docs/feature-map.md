@@ -77,6 +77,7 @@ Last checked against `main` at `abf1ae3c7` (version 2.2.17). Anything marked `(u
 - **Where:** Add account (all platforms). The provider list is under "Choose the provider" / "All providers" / "IMAP / SMTP".
 - **Needs:** Depends on the provider:
   - **Outlook / Microsoft 365** (Microsoft sign-in): mail, calendar, contacts and Microsoft To Do. Server categories, Focused Inbox, server-side mail filters and automatic replies. Outlook accounts are never offered read receipts.
+  - **Microsoft 365 (Work or School — Outlook Web Access):** organisational Microsoft 365 accounts signed in via Microsoft-hosted authentication (supporting SSO, MFA and Conditional Access) without requiring third-party Entra ID admin approval. Syncs mail, folders, on-demand MIME, calendar, contacts, aliases, server categories, Focused Inbox, server-side scheduled send and automatic replies directly over OWA HTTP with no persistent browser process.
   - **Gmail / Google Workspace** (Google sign-in): mail with labels, Google Calendar, Google Contacts and Google Tasks. Google Tasks and contacts sync automatically on a quota window (the exact interval is unverified); manual sync is always allowed. Automatic replies are managed in Gmail itself ("Managed in Gmail").
   - **IMAP / SMTP:** any server. Calendar and contacts come from CalDAV and CardDAV, and To Do from CalDAV, when they are set up.
   - **POP3:** mail only. Account Mail settings have "POP3 downloads" options: "Leave messages on the server", "Remove from the server after", and "Remove from the server when deleted here".

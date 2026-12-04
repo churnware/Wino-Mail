@@ -46,7 +46,7 @@ public static class MailAccountIconInfoFactory
         SpecialImapProvider.Yahoo => AccountIconProvider.Yahoo,
         _ => providerType switch
         {
-            MailProviderType.Outlook => AccountIconProvider.Microsoft,
+            MailProviderType.Outlook or MailProviderType.OutlookWebAccess => AccountIconProvider.Microsoft,
             MailProviderType.Gmail => AccountIconProvider.Google,
             MailProviderType.Exchange => AccountIconProvider.Exchange,
             MailProviderType.IMAP4 => AccountIconProvider.Imap,

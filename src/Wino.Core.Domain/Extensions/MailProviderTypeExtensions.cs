@@ -12,7 +12,7 @@ public static class MailProviderTypeExtensions
         => providerType is MailProviderType.IMAP4 or MailProviderType.POP3 or MailProviderType.Exchange;
 
     public static bool SupportsRemoteFolderSynchronization(this MailProviderType providerType)
-        => providerType is MailProviderType.Outlook or MailProviderType.Gmail or MailProviderType.IMAP4 or MailProviderType.Exchange;
+        => providerType is MailProviderType.Outlook or MailProviderType.Gmail or MailProviderType.IMAP4 or MailProviderType.Exchange or MailProviderType.OutlookWebAccess;
 
     public static bool UsesLocalMailState(this MailProviderType providerType)
         => providerType == MailProviderType.POP3;

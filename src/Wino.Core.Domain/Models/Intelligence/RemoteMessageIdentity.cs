@@ -33,7 +33,7 @@ public static class RemoteMessageIdentity
         uint imapUid)
         => providerType switch
         {
-            MailProviderType.Outlook when !string.IsNullOrWhiteSpace(providerMessageId)
+            MailProviderType.Outlook or MailProviderType.OutlookWebAccess when !string.IsNullOrWhiteSpace(providerMessageId)
                 => RemoteMessageId.ForOutlook(providerMessageId),
             MailProviderType.Gmail when !string.IsNullOrWhiteSpace(providerMessageId)
                 => RemoteMessageId.ForGmail(providerMessageId),

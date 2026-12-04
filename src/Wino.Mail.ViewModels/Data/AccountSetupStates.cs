@@ -231,6 +231,7 @@ public enum AccountSetupProviderChoiceKind
 {
     Google,
     Microsoft,
+    OutlookWebAccess,
     Exchange,
     ICloud,
     Yahoo,

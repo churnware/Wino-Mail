@@ -28,6 +28,11 @@ public partial class AccountSetupPageViewModel
             Translator.AccountSetup_ProviderChoice_GoogleDescription,
             WinoIconGlyph.Google,
             AccountRoute.Gmail),
+        new(AccountSetupProviderChoiceKind.OutlookWebAccess,
+            Translator.AccountSetup_ProviderChoice_Owa,
+            Translator.AccountSetup_ProviderChoice_OwaDescription,
+            WinoIconGlyph.Microsoft,
+            AccountRoute.OutlookWebAccess),
         new(AccountSetupProviderChoiceKind.Microsoft,
             Translator.AccountSetup_ProviderChoice_Microsoft,
             Translator.AccountSetup_ProviderChoice_MicrosoftDescription,
@@ -94,7 +99,7 @@ public partial class AccountSetupPageViewModel
                 AccountRouteEvidence.ImapHost => string.Format(resolution.Route switch
                 {
                     AccountRoute.Gmail => Translator.AccountSetup_Why_GoogleImapHost,
-                    AccountRoute.Outlook => Translator.AccountSetup_Why_MicrosoftImapHost,
+                    AccountRoute.Outlook or AccountRoute.OutlookWebAccess => Translator.AccountSetup_Why_MicrosoftImapHost,
                     _ => Translator.AccountSetup_Why_ImapHost
                 }, ImapHostName),
                 _ => string.Empty
@@ -136,6 +141,7 @@ public partial class AccountSetupPageViewModel
         {
             AccountRoute.Gmail => AccountSetupProviderChoiceKind.Google,
             AccountRoute.Outlook => AccountSetupProviderChoiceKind.Microsoft,
+            AccountRoute.OutlookWebAccess => AccountSetupProviderChoiceKind.OutlookWebAccess,
             AccountRoute.Exchange => AccountSetupProviderChoiceKind.Exchange,
             _ => RouteSpecialImapProvider switch
             {

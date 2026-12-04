@@ -19,6 +19,7 @@ using Wino.Providers.Exchange.Providers;
 using Wino.Providers.Gmail.Providers;
 using Wino.Providers.Imap.Providers;
 using Wino.Providers.Outlook.Providers;
+using Wino.Providers.Owa.Providers;
 using Wino.Services.Interfaces;
 
 namespace Wino.Hosting;
@@ -138,7 +139,11 @@ public sealed partial class WinoHost : IAsyncDisposable
     private static void AddProviders(IServiceCollection services, WinoHostProviders providers)
     {
         if (providers.HasFlag(WinoHostProviders.Gmail)) services.AddGmailProvider();
-        if (providers.HasFlag(WinoHostProviders.Outlook)) services.AddOutlookProvider();
+        if (providers.HasFlag(WinoHostProviders.Outlook))
+        {
+            services.AddOutlookProvider();
+            services.AddOwaProvider();
+        }
         if (providers.HasFlag(WinoHostProviders.Imap)) services.AddImapProvider();
         if (providers.HasFlag(WinoHostProviders.Exchange)) services.AddExchangeProvider();
         if (providers.HasFlag(WinoHostProviders.Dav)) services.AddDavProvider();

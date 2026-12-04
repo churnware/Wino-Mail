@@ -206,7 +206,7 @@ public sealed class AccountSetupRunner : IAccountSetupRunner
     {
         ArgumentNullException.ThrowIfNull(transientAccount);
 
-        if (transientAccount.ProviderType is not (MailProviderType.Gmail or MailProviderType.Exchange))
+        if (transientAccount.ProviderType is not (MailProviderType.Gmail or MailProviderType.Exchange or MailProviderType.OutlookWebAccess))
             return;
 
         try

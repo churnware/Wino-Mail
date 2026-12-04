@@ -23,6 +23,7 @@
 		<ProjectReference Include="..\Wino.Services\Wino.Services.csproj" />
 		<ProjectReference Include="..\Wino.Core\Wino.Core.csproj" />
 		<ProjectReference Include="..\Wino.Providers.Outlook\Wino.Providers.Outlook.csproj" />
+		<ProjectReference Include="..\Wino.Providers.Owa\Wino.Providers.Owa.csproj" />
 		<ProjectReference Include="..\Wino.Providers.Gmail\Wino.Providers.Gmail.csproj" />
 		<ProjectReference Include="..\Wino.Providers.Imap\Wino.Providers.Imap.csproj" />
 		<ProjectReference Include="..\Wino.Providers.Exchange\Wino.Providers.Exchange.csproj" />

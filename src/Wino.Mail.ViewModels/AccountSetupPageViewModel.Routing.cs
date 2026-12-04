@@ -56,6 +56,7 @@ public partial class AccountSetupPageViewModel
     {
         AccountRoute.Gmail => MailProviderType.Gmail,
         AccountRoute.Outlook => MailProviderType.Outlook,
+        AccountRoute.OutlookWebAccess => MailProviderType.OutlookWebAccess,
         AccountRoute.Exchange => MailProviderType.Exchange,
         _ => IsPop3Route ? MailProviderType.POP3 : MailProviderType.IMAP4
     };
@@ -78,7 +79,7 @@ public partial class AccountSetupPageViewModel
 
             return resolution.Route switch
             {
-                AccountRoute.Gmail or AccountRoute.Outlook => NativeProviderName,
+                AccountRoute.Gmail or AccountRoute.Outlook or AccountRoute.OutlookWebAccess => NativeProviderName,
                 AccountRoute.Exchange => ExchangeProviderName,
                 _ => string.IsNullOrWhiteSpace(resolution.ProviderDisplayName) ? ImapHostName : resolution.ProviderDisplayName
             };
@@ -87,8 +88,8 @@ public partial class AccountSetupPageViewModel
 
     public bool HasRouteShortTitle => !string.IsNullOrWhiteSpace(RouteShortTitle);
 
-    private bool IsRouteFound => Route is AccountRoute.Gmail or AccountRoute.Outlook or AccountRoute.Imap or AccountRoute.Exchange;
-    private bool IsNativeRoute => Route is AccountRoute.Gmail or AccountRoute.Outlook;
+    private bool IsRouteFound => Route is AccountRoute.Gmail or AccountRoute.Outlook or AccountRoute.OutlookWebAccess or AccountRoute.Imap or AccountRoute.Exchange;
+    private bool IsNativeRoute => Route is AccountRoute.Gmail or AccountRoute.Outlook or AccountRoute.OutlookWebAccess;
 
     private string AddressDomain => MailAccountAddressValidator.TryGetDomain(EmailAddress?.Trim() ?? string.Empty, out var domain)
         ? domain
@@ -260,7 +261,7 @@ public partial class AccountSetupPageViewModel
             AccountRouteEvidence.ImapHost => resolution.Route switch
             {
                 AccountRoute.Gmail => Translator.AccountSetup_Evidence_GoogleImapHost,
-                AccountRoute.Outlook => Translator.AccountSetup_Evidence_MicrosoftImapHost,
+                AccountRoute.Outlook or AccountRoute.OutlookWebAccess => Translator.AccountSetup_Evidence_MicrosoftImapHost,
                 _ => string.Format(Translator.AccountSetup_Evidence_ImapHost, ImapHostName)
             },
             AccountRouteEvidence.ExchangeAutodiscover => resolution.Route == AccountRoute.Exchange
@@ -296,7 +297,7 @@ public partial class AccountSetupPageViewModel
     public AccountSetupSignInKind SignInKind => Route switch
     {
         AccountRoute.Gmail => AccountSetupSignInKind.Google,
-        AccountRoute.Outlook => AccountSetupSignInKind.Microsoft,
+        AccountRoute.Outlook or AccountRoute.OutlookWebAccess => AccountSetupSignInKind.Microsoft,
         AccountRoute.Imap => AccountSetupSignInKind.Imap,
         AccountRoute.Exchange => AccountSetupSignInKind.Exchange,
         _ => AccountSetupSignInKind.None

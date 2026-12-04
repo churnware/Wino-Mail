@@ -18,7 +18,7 @@ public static class MailAccountReauthenticationExtensions
             return account.AttentionReason == AccountAttentionReason.InvalidCredentials &&
                    account.ServerInformation?.UseOAuthAuthentication == true;
 
-        if (account?.ProviderType is not (MailProviderType.Gmail or MailProviderType.Outlook))
+        if (account?.ProviderType is not (MailProviderType.Gmail or MailProviderType.Outlook or MailProviderType.OutlookWebAccess))
             return false;
 
         if (account.AttentionReason == AccountAttentionReason.InvalidCredentials)
